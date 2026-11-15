@@ -5,6 +5,7 @@
 Command-line tools for profiling oral metagenomes against the **ANDROMEDA** oral microbiome gene catalog: map reads, compile counts, and compute taxonomic and functional profiles.
 
 ```
+ANDROMEDA init             # download a database release and build the bowtie2 index (once)
 ANDROMEDA map              # align one sample's reads and count reads per gene
 ANDROMEDA compile          # combine all samples into one annotated .h5ad
 ANDROMEDA relabd           # gene-length-corrected relative abundance of taxa or a function
@@ -26,17 +27,48 @@ Run the tests with `pytest`.
 
 ## The database folder
 
-All commands that need reference files take `--db DIR`, a folder holding one ANDROMEDA release:
+All other commands take `--db DIR`, a folder holding one ANDROMEDA release:
 
 | File | Contents |
 |---|---|
-| `<PREFIX>.*.bt2` (or `.bt2l`) | bowtie2 index |
+| gene FASTA (`.fasta`/`.fa`/`.fna`, optionally `.gz`) | catalog sequences |
+| `<PREFIX>.*.bt2` (or `.bt2l`) | bowtie2 index built from the FASTA |
 | `*GENE_LENGTHS*.tsv` | gene ID, length |
 | `*GENE_TAXA*.tsv` | `gene`, `taxa` |
 | `*FUNCTION*.tsv` | `gene` + eggNOG-mapper columns (`COG_category`, `KEGG_ko`, `CAZy`, `PFAMs`, …) |
-| `andromeda_db.json` | optional manifest naming the files above (see `examples/`) |
+| `andromeda_db.json` | manifest naming the files above; written by `ANDROMEDA init` |
 
-Without a manifest, files are recognized by name. With a manifest, the names are read from it and the release version is recorded in the compiled `.h5ad`. Individual files can always be given explicitly instead (`-x` for `map`; `--lengths/--taxa/--functions` for `compile`).
+### Setting it up: `ANDROMEDA init`
+
+Run this once per database release:
+
+```bash
+# from a Figshare article (ID or URL); private articles need --token or $FIGSHARE_TOKEN
+ANDROMEDA init -o ANDROMEDA_DB --figshare 12345678 -t 32
+
+# from direct download links on any host
+ANDROMEDA init -o ANDROMEDA_DB --url https://host/ANDROMEDA.fasta.gz https://host/01_ANDROMEDA_GENE_LENGTHS.tsv ...
+
+# from files you already placed in the folder
+ANDROMEDA init -o ANDROMEDA_DB --skip-download --db-version 08032026 -t 32
+```
+
+`init` runs these steps:
+
+1. It downloads every file of the release and checks each against its Figshare MD5 checksum. Files already present and verified are skipped, so an interrupted download can simply be rerun.
+2. It builds the bowtie2 index (`bowtie2-build --seed 999 --threads N`), unless one already exists. `--force` re-downloads and rebuilds.
+3. It writes `andromeda_db.json`, including a version label (`--db-version`, or the Figshare article version by default). That label is stored in every `.h5ad` compiled from this database.
+
+| Option | Meaning |
+|---|---|
+| `--fasta FILE` | which FASTA to index, if the folder has more than one |
+| `--index-name PREFIX` | name of the bowtie2 index inside the folder (default: `ANDROMEDA_INDEX`) |
+| `-t`, `--seed` | threads and random seed for bowtie2-build (defaults: 8, 999) |
+| `--figshare-version N` | a specific version of the Figshare article (default: latest) |
+
+Building the index for the full catalog takes a while and a lot of memory, so on a cluster run `init` as a job with plenty of threads. The bowtie2-build output goes to `bowtie2-build.log` in the folder.
+
+A folder set up by hand also works: without a manifest, files are recognized by the names in the table above. Individual files can also be given explicitly (`-x` for `map`; `--lengths/--taxa/--functions` for `compile`).
 
 ## Workflow
 
