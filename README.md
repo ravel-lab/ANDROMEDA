@@ -162,4 +162,7 @@ A species is **undersupported** in a sample when fewer than `--min-genes` (defau
 
 In `function_by_taxa`, reads only move to relatives that also carry that feature in the sample, so no species is credited with a function it lacks. A species' support is always judged by its detected genes across all functions, as in `relabd`. `UNDEF_TAXA` never gives or receives. Redistribution can make raw read values fractional.
 
+---
+LLMs and Generative AI were used for software development. All software was reviewed and tested by authors before release. Please report issues, comments, suggests by submitting an Issue. 
+
 The genus is the first word of the taxa label (`Genus species`, `Genus_species`, `Genus_species_strain`). See `get_genus` in `src/andromeda/annotations.py`.
