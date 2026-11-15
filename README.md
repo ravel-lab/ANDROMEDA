@@ -1,4 +1,4 @@
-![./logo.png]
+![logo](./logo.png)
 
 # ANDROMEDA
 
