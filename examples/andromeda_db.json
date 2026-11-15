@@ -1,0 +1,7 @@
+{
+  "version": "08032026",
+  "index": "ANDROMEDA_INDEX_08032026",
+  "gene_lengths": "01_ANDROMEDA_GENE_LENGTHS.tsv",
+  "gene_taxa": "02_ANDROMEDA_GENE_TAXA.tsv",
+  "gene_functions": "03_ANDROMEDA_GENE_FUNCTIONS.tsv"
+}
