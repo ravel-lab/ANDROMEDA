@@ -1,4 +1,4 @@
-![logo.pdf]
+![./logo.png]
 
 # ANDROMEDA
 
