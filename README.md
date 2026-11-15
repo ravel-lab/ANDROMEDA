@@ -167,4 +167,4 @@ The genus is the first word of the taxa label (`Genus species`, `Genus_species`,
 
 
 ---
-LLMs and Generative AI were used for software development. All software was reviewed and tested by authors before release. Please report issues, comments, suggests by submitting an Issue. 
+LLMs and Generative AI were used for software development. All software was reviewed and tested by authors before release. Please report issues, comments, and/or suggestions by submitting an Issue. 
