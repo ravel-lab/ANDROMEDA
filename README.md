@@ -1,3 +1,5 @@
+![logo.pdf]
+
 # ANDROMEDA
 
 Command-line tools for profiling oral metagenomes against the **ANDROMEDA** oral microbiome gene catalog: map reads, compile counts, and compute taxonomic and functional profiles.
