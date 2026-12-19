@@ -41,6 +41,7 @@ All other commands take `--db DIR`, a folder holding one ANDROMEDA release:
 ### Setting it up: `ANDROMEDA init`
 
 Run this once per database release:
+
 Current release: https://doi.org/10.6084/m9.figshare.35012502
 
 ```bash
